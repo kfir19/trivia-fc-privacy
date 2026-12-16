@@ -91,12 +91,22 @@
       undoT: 'לא אני אישרתי', undoP: 'אם לא אישרת את החשבון הזה, לחיצה כאן תנעל אותו שוב. אם הורה לא יאשר בתוך 14 יום, הוא יימחק.',
       undoBtn: 'זה לא הייתי אני — לנעול את החשבון', undoDone: 'החשבון ננעל. תודה שעדכנת אותנו.',
       privacy: 'מדיניות פרטיות',
+      psNewT: (n) => `${n} רוצה להצטרף ל-Trivia FC`,
+      psNew: 'אין לילד/ה אימייל? אין בעיה: החשבון יהיה מקושר לאימייל שלך, ואת/ה תוכל/י להתחבר בשבילו/ה בכל טלפון.',
+      psSignT: 'חיבור הילד/ה לטלפון הזה', psSign: 'אחרי אימות האימייל שלך, בחר/י איזה ילד/ה להכניס בטלפון הזה.',
+      add: (n) => `הוספת ${n} למשפחה`, addConfirm: (n) => `ליצור חשבון ל-${n} ולחבר אותו/ה בטלפון שלו/ה?`,
+      famT: 'הילדים שלך', signThis: (n) => `להכניס את ${n} בטלפון הזה`, confirmSign: (n) => `להכניס את ${n} בטלפון הזה?`,
+      noKids: 'אין ילדים שמקושרים לאימייל הזה. אולי נרשמתם עם אימייל אחר?',
+      del: 'מחיקת חשבון', delConfirm: (n) => `למחוק את החשבון של ${n}? הנקודות, החברים והכל יימחקו. אי אפשר לבטל.`,
+      deleted: (n) => `החשבון של ${n} נמחק.`, yes: 'כן', cancel: 'ביטול',
+      psDone: (n) => `מעולה! הטלפון של ${n} יתחבר לבד בעוד כמה שניות.`,
       e: { bad_link: 'הקישור הזה לא תקין או שכבר נעשה בו שימוש. בקש/י מהילד/ה להציג קוד QR חדש באפליקציה.',
            link_expired: 'הקישור פג תוקף. בקש/י מהילד/ה להציג קוד QR חדש באפליקציה.',
            bad_email: 'נא להקליד כתובת אימייל תקינה.', parent_email_must_differ: 'זה האימייל של הילד/ה. נא להקליד את האימייל שלך.',
            consent_sent_recently: 'נשלח קוד לפני רגע. אפשר לנסות שוב בעוד דקה.', consent_send_limit: 'נשלחו יותר מדי קודים. בקש/י מהילד/ה קוד QR חדש.',
            wrong_code: (n) => `הקוד לא נכון. נותרו ${n} ניסיונות.`, code_expired: 'הקוד פג תוקף. לחצ/י „שליחה שוב“.',
            too_many_attempts: 'יותר מדי ניסיונות. לחצ/י „שליחה שוב“ לקבלת קוד חדש.', no_code_sent: 'קודם צריך לשלוח קוד.',
+           not_your_child: 'הילד/ה הזה/ו לא מקושר/ת לאימייל שלך.', already_done: 'הבקשה הזו כבר טופלה. בקש/י מהילד/ה קוד QR חדש.', not_verified: 'קודם צריך לאמת את האימייל.',
            network: 'אין חיבור כרגע. נסה/י שוב.', other: 'משהו השתבש. נסה/י שוב בעוד רגע.' }
     },
     en: {
@@ -120,19 +130,31 @@
       undoT: 'It wasn\'t me', undoP: 'If you didn\'t approve this account, tap below to lock it again. If no parent approves it within 14 days, it\'s deleted.',
       undoBtn: 'It wasn\'t me — lock the account', undoDone: 'The account is locked. Thanks for letting us know.',
       privacy: 'Privacy policy',
+      psNewT: (n) => `${n} wants to join Trivia FC`,
+      psNew: 'No email for your child? No problem: the account is linked to your email, and you can sign them in on any phone.',
+      psSignT: 'Sign your child in on this phone', psSign: 'After you verify your email, choose which child to sign in on this phone.',
+      add: (n) => `Add ${n} to your family`, addConfirm: (n) => `Create an account for ${n} and sign them in on their phone?`,
+      famT: 'Your children', signThis: (n) => `Sign ${n} in on this phone`, confirmSign: (n) => `Sign ${n} in on this phone?`,
+      noKids: 'No children are linked to this email. Maybe you signed them up with a different email?',
+      del: 'Delete account', delConfirm: (n) => `Delete ${n}'s account? Points, friends and everything else are removed. This can't be undone.`,
+      deleted: (n) => `${n}'s account was deleted.`, yes: 'Yes', cancel: 'Cancel',
+      psDone: (n) => `Great! ${n}'s phone will sign in by itself in a few seconds.`,
       e: { bad_link: 'This link isn\'t valid or was already used. Ask your child to show a new QR code in the app.',
            link_expired: 'This link has expired. Ask your child to show a new QR code in the app.',
            bad_email: 'Please type a valid email address.', parent_email_must_differ: 'That\'s your child\'s email. Please type your own.',
            consent_sent_recently: 'A code was just sent. You can try again in a minute.', consent_send_limit: 'Too many codes were sent. Ask your child for a new QR code.',
            wrong_code: (n) => `That code isn't right. ${n} tries left.`, code_expired: 'The code has expired. Tap "Send again".',
            too_many_attempts: 'Too many tries. Tap "Send again" for a new code.', no_code_sent: 'Send a code first.',
+           not_your_child: "This child isn't linked to your email.", already_done: 'This request was already handled. Ask your child for a new QR code.', not_verified: 'Verify your email first.',
            network: 'No connection right now. Please try again.', other: 'Something went wrong. Please try again in a moment.' }
     }
   };
 
   // ---- State ------------------------------------------------------------------------------------------------
   const params = new URLSearchParams(location.hash.slice(1));
-  const link = params.get('c'), undo = params.get('undo');
+  const ps = params.get('s');                      // "a parent will sign me in" (kid without email)
+  const link = params.get('c') || ps, undo = params.get('undo');
+  const P = (a) => (ps ? 'ps_' + a : a);            // same screens, the sign-in actions when #s=
   history.replaceState(null, '', location.pathname);         // keep the code out of the history / screenshots of the URL
   let lang = (params.get('l') || navigator.language || 'he').toLowerCase().startsWith('he') ? 'he' : 'en';
   let st = { screen: 'loading', name: '', email: '', error: '', busy: false };
@@ -159,7 +181,7 @@
     document.documentElement.lang = lang; document.documentElement.dir = t.dir; document.title = t.title;
     $('lang').textContent = t.other;
     $('privacy').textContent = t.privacy; $('privacy').href = PRIVACY_URL;
-    const step = { intro: 1, email: 2, code: 3, done: 3 }[st.screen] || 0;
+    const step = { intro: 1, email: 2, code: 3, done: 3, family: 3, confirm: 3 }[st.screen] || 0;
     $('steps').hidden = !step;
     [...$('steps').children].forEach((el, i) => el.classList.toggle('on', i < step));
     const err = `<p class="err" role="alert">${st.error ? esc(st.error) : ''}</p>`;
@@ -169,7 +191,7 @@
       case 'loading': h = `<div class="card"><p class="muted">…</p></div>`; break;
       case 'fatal': h = `<div class="card"><h1>Trivia FC</h1>${err}</div>`; break;
       case 'intro':
-        h = `<div class="card"><h1>${esc(t.hi(st.name))}</h1><p>${t.intro}</p>
+        h = `<div class="card"><h1>${esc(ps ? (st.kind === 'new' ? t.psNewT(st.name) : t.psSignT) : t.hi(st.name))}</h1><p>${ps ? (st.kind === 'new' ? t.psNew : t.psSign) : t.intro}</p>
                <p class="why"><b>${t.whyT}</b><br><span class="muted">${t.why}</span></p></div>
              <div class="card"><b>${t.storedT}</b><ul class="muted">${t.stored.map((x) => `<li>${x}</li>`).join('')}</ul>
                <button class="primary" id="go">${t.start}</button>
@@ -186,6 +208,16 @@
                <input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required>
                ${err}<button class="primary" ${dis}>${t.agree}</button></form>
                <button class="link" id="again" ${dis}>${t.again}</button> · <button class="link" id="chg">${t.change}</button></div>`; break;
+      case 'family':
+        h = `<div class="card"><h1>${t.famT}</h1>${st.kind === 'new' ? `<button class="primary" id="addkid">${esc(t.add(st.name))}</button>` : ''}
+               ${st.family.length ? st.family.map((k, i) => `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><b>${esc(k.name)}</b>
+                 ${st.kind === 'signin' && k.canSignIn ? `<button class="primary" data-sign="${i}">${esc(t.signThis(k.name))}</button>` : ''}
+                 <button class="link" data-del="${i}">${t.del}</button></div>`).join('') : (st.kind === 'signin' ? `<p class="muted">${t.noKids}</p>` : '')}
+               ${err}</div>`; break;
+      case 'confirm':
+        h = `<div class="card"><p>${esc(st.ask)}</p>${err}<button class="primary" id="yes" ${dis}>${t.yes}</button>
+               <button class="secondary" id="cancel">${t.cancel}</button></div>`; break;
+      case 'psdone': h = `<div class="card"><div class="big">⚽</div><p>${esc(st.msg)}</p></div>`; break;
       case 'done':
         h = `<div class="card"><div class="big">⚽</div><h1 class="ok">${t.doneT}</h1><p>${esc(t.done(st.name))}</p><p class="muted">${t.doneMore}</p></div>`; break;
       case 'already': h = `<div class="card"><div class="big">✅</div><p>${esc(t.already(st.name))}</p></div>`; break;
@@ -207,6 +239,13 @@
     on('chg', () => set({ screen: 'email', error: '' }));
     on('again', () => sendCode(st.email));
     on('undo', doUndo);
+    on('addkid', () => set({ screen: 'confirm', ask: T[lang].addConfirm(st.name), todo: { action: 'ps_add' }, msg: T[lang].psDone(st.name) }));
+    document.querySelectorAll('[data-sign]').forEach((b) => b.addEventListener('click', () => { const k = st.family[+b.dataset.sign];
+      set({ screen: 'confirm', ask: T[lang].confirmSign(k.name), todo: { action: 'ps_choose', child: k.id }, msg: T[lang].psDone(k.name) }); }));
+    document.querySelectorAll('[data-del]').forEach((b) => b.addEventListener('click', () => { const k = st.family[+b.dataset.del];
+      set({ screen: 'confirm', ask: T[lang].delConfirm(k.name), todo: { action: 'ps_delete', child: k.id }, msg: T[lang].deleted(k.name), delId: k.id }); }));
+    on('yes', doConfirm);
+    on('cancel', () => set({ screen: 'family', error: '' }));
     const f = $('f');
     if (f && st.screen === 'email') { $('em').focus(); f.addEventListener('submit', (e) => { e.preventDefault(); sendCode($('em').value); }); }
     if (f && st.screen === 'code') {
@@ -220,16 +259,24 @@
     email = (email || '').trim();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return set({ error: T[lang].e.bad_email });
     set({ busy: true, error: '' });
-    const r = await api({ action: 'send_code', link, email, language: lang });
+    const r = await api({ action: P('send_code'), link, email, language: lang });
     if (r.error) return set({ busy: false, error: errText(r) });
     set({ busy: false, screen: 'code', email: r.email || email.toLowerCase() });
   }
   async function approve(code) {
     if (!/^\d{6}$/.test(code)) return set({ error: T[lang].e.wrong_code(5) });
     set({ busy: true, error: '' });
-    const r = await api({ action: 'approve', link, code });
+    const r = await api({ action: ps ? 'ps_verify' : 'approve', link, code });
+    if (r.ok && ps) return set({ busy: false, screen: 'family', family: r.family || [] });
     if (r.ok) return set({ busy: false, screen: 'done', name: r.childName || st.name });
     set({ busy: false, error: errText(r.error ? r : { error: 'other' }) });
+  }
+  async function doConfirm() {
+    set({ busy: true, error: '' });
+    const r = await api({ ...st.todo, link });
+    if (!r.ok) return set({ busy: false, error: errText(r.error ? r : { error: 'other' }) });
+    if (st.todo.action === 'ps_delete') return set({ busy: false, screen: 'family', family: st.family.filter((k) => k.id !== st.delId), error: '' });
+    set({ busy: false, screen: 'psdone' });
   }
   async function doUndo() {
     set({ busy: true, error: '' });
@@ -243,8 +290,9 @@
   (async () => {
     if (undo) return set({ screen: 'undo' });
     if (!link) return set({ screen: 'fatal', error: T[lang].e.bad_link });
-    const r = await api({ action: 'info', link });
+    const r = await api({ action: P('info'), link });
     if (r.error) return set({ screen: 'fatal', error: errText(r) });
+    if (ps) return set({ kind: r.kind, name: r.childName || '', screen: r.done ? 'already' : 'intro', family: [] });
     set({ name: r.childName, screen: r.status === 'approved' ? 'already' : 'intro' });
   })();
 })();
