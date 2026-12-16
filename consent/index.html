@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Trivia FC · אישור הורה</title>
+<!-- Trivia FC parent consent page. Static: host it next to the privacy policy (e.g. GitHub Pages).
+     The QR code in the app opens  <this page>#c=<one-time code>; the next-day email opens  <this page>#undo=<code>.
+     The code is in the #fragment, so it never reaches the web server's logs.
+     Talks only to the parent-consent Edge Function. No cookies, no trackers, no external fonts. -->
+<style>
+  :root { --night:#04170F; --pitch:#0C2E21; --line:rgba(234,243,228,.16); --chalk:#EAF3E4; --muted:rgba(234,243,228,.68);
+          --gold:#FFC83D; --ink:#111; --bad:#FF7A6B; --good:#57D98A; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--night); color:var(--chalk);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  body { min-height:100vh; background: radial-gradient(120% 60% at 50% -10%, rgba(255,200,61,.14), transparent 60%), var(--night); }
+  main { max-width: 460px; margin: 0 auto; padding: 20px 18px 40px; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom: 18px; }
+  .brand { font-weight: 800; letter-spacing:.5px; font-size: 20px; }
+  .brand span { color: var(--gold); }
+  .lang { background:none; border:1px solid var(--line); color:var(--chalk); border-radius:99px; padding:6px 14px; font:inherit; font-size:15px; }
+  .card { background: var(--pitch); border:1px solid var(--line); border-radius: 18px; padding: 20px; margin-bottom: 14px; }
+  h1 { font-size: 24px; line-height:1.25; margin: 0 0 10px; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 15px; }
+  .why { border-inline-start: 3px solid var(--gold); padding-inline-start: 12px; }
+  ul { margin: 0 0 12px; padding-inline-start: 20px; } li { margin-bottom: 4px; }
+  label { display:block; font-weight:600; margin: 6px 0 6px; }
+  input { width:100%; font:inherit; font-size: 18px; color: var(--chalk); background: var(--night); border:1.5px solid var(--line);
+          border-radius: 12px; padding: 13px 14px; direction:ltr; text-align:left; }
+  input:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+  input.code { letter-spacing: 10px; font-size: 26px; text-align:center; font-variant-numeric: tabular-nums; }
+  button.primary, button.secondary { width:100%; font:inherit; font-weight:700; font-size:18px; border-radius: 14px; padding: 14px; margin-top: 12px; cursor:pointer; }
+  button.primary { background: var(--gold); color: var(--ink); border: 0; }
+  button.secondary { background: transparent; color: var(--chalk); border: 1.5px solid var(--line); }
+  button:disabled { opacity:.5; cursor: default; }
+  .link { background:none; border:0; color: var(--gold); font:inherit; font-size:15px; padding: 8px 0; text-decoration: underline; cursor:pointer; }
+  .err { color: var(--bad); font-weight:600; min-height: 1.4em; margin: 10px 0 0; }
+  .ok { color: var(--good); }
+  .steps { display:flex; gap:6px; margin: 0 0 14px; } .steps i { flex:1; height:4px; border-radius:2px; background: var(--line); }
+  .steps i.on { background: var(--gold); }
+  .big { font-size: 44px; text-align:center; margin: 4px 0 8px; }
+  footer { text-align:center; margin-top: 18px; } footer a { color: var(--muted); font-size: 14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Trivia <span>FC</span></div>
+    <button class="lang" id="lang" type="button">English</button>
+  </header>
+  <div class="steps" id="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="view" aria-live="polite"></div>
+  <footer><a id="privacy" href="#" target="_blank" rel="noopener"></a></footer>
+</main>
+<script>
+(() => {
+  // ---- Settings ---------------------------------------------------------------------------------------------
+  // Trivia FC's Edge Function. On a computer or phone on your home network (local development) the page uses the
+  // local Supabase on the same machine instead, so the same file works in both places.
+  const PROD_API = 'https://dzrhrqwedkkgxdhopozi.supabase.co/functions/v1/parent-consent';
+  const PRIVACY_URL = 'https://kfir19.github.io/trivia-fc-privacy/';
+  const host = location.hostname;
+  const isLocal = host === 'localhost' || host === '127.0.0.1' || /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(host);
+  const API = isLocal ? `http://${host}:44321/functions/v1/parent-consent` : PROD_API;
+
+  // ---- Texts ------------------------------------------------------------------------------------------------
+  const T = {
+    he: {
+      dir: 'rtl', other: 'English', title: 'Trivia FC · אישור הורה',
+      hi: (n) => `${n} רוצה לשחק ב-Trivia FC`,
+      intro: 'Trivia FC הוא משחק טריוויה בכדורגל, בעברית ובאנגלית. כדי שילד או ילדה מתחת לגיל 13 יוכלו לשחק, הורה צריך לאשר.',
+      whyT: 'למה יש כאן כמה שלבים?',
+      why: 'החוק מחייב אפליקציות לקבל אישור של הורה לפני שילדים מתחת לגיל 13 פותחים חשבון (למשל חוק הפרטיות של ילדים בארה״ב, COPPA). כדי לוודא שזה באמת הורה, נשלח קוד לאימייל שלך. זה לוקח פחות מדקה.',
+      storedT: 'מה נשמר ומה רואים אחרים',
+      stored: ['כתובת האימייל של הילד/ה (לכניסה בלבד)', 'כינוי, אווטאר, חודש ושנת לידה, קבוצה אהודה ותוצאות במשחק',
+               'שחקנים אחרים רואים רק את הכינוי, האווטאר והנקודות בטבלאות', 'אין צ׳אט, אין פרסומות, ואין תמונות לילדים מתחת לגיל 13'],
+      start: 'להמשך', no: 'לא מסכים/ה',
+      emailL: 'האימייל שלך (של ההורה)', emailHint: 'נשלח אליו קוד בן 6 ספרות, ומחר אישור קצר.',
+      send: 'שליחת קוד', back: 'חזרה',
+      codeT: 'הקלד/י את הקוד מהאימייל', codeHint: (e) => `שלחנו קוד בן 6 ספרות אל ${e}. כדאי לבדוק גם בספאם.`,
+      agree: 'אני מאשר/ת', again: 'לא הגיע? שליחה שוב', change: 'שינוי אימייל',
+      doneT: 'תודה! האישור התקבל', done: (n) => `${n} יכול/ה לשחק עכשיו. האפליקציה תמשיך לבד.`,
+      doneMore: 'מחר נשלח לך אימייל קצר לאישור. כדי לראות או למחוק את המידע של הילד/ה, אפשר להשיב לאימייל הזה בכל עת.',
+      noT: 'בסדר, לא אישרת', noP: 'לא נשמר שום אישור. החשבון של הילד/ה יימחק אוטומטית בתוך 14 יום.',
+      already: (n) => `החשבון של ${n} כבר אושר. אין צורך לעשות דבר.`,
+      undoT: 'לא אני אישרתי', undoP: 'אם לא אישרת את החשבון הזה, לחיצה כאן תנעל אותו שוב. אם הורה לא יאשר בתוך 14 יום, הוא יימחק.',
+      undoBtn: 'זה לא הייתי אני — לנעול את החשבון', undoDone: 'החשבון ננעל. תודה שעדכנת אותנו.',
+      privacy: 'מדיניות פרטיות',
+      e: { bad_link: 'הקישור הזה לא תקין או שכבר נעשה בו שימוש. בקש/י מהילד/ה להציג קוד QR חדש באפליקציה.',
+           link_expired: 'הקישור פג תוקף. בקש/י מהילד/ה להציג קוד QR חדש באפליקציה.',
+           bad_email: 'נא להקליד כתובת אימייל תקינה.', parent_email_must_differ: 'זה האימייל של הילד/ה. נא להקליד את האימייל שלך.',
+           consent_sent_recently: 'נשלח קוד לפני רגע. אפשר לנסות שוב בעוד דקה.', consent_send_limit: 'נשלחו יותר מדי קודים. בקש/י מהילד/ה קוד QR חדש.',
+           wrong_code: (n) => `הקוד לא נכון. נותרו ${n} ניסיונות.`, code_expired: 'הקוד פג תוקף. לחצ/י „שליחה שוב“.',
+           too_many_attempts: 'יותר מדי ניסיונות. לחצ/י „שליחה שוב“ לקבלת קוד חדש.', no_code_sent: 'קודם צריך לשלוח קוד.',
+           network: 'אין חיבור כרגע. נסה/י שוב.', other: 'משהו השתבש. נסה/י שוב בעוד רגע.' }
+    },
+    en: {
+      dir: 'ltr', other: 'עברית', title: 'Trivia FC · Parent approval',
+      hi: (n) => `${n} wants to play Trivia FC`,
+      intro: 'Trivia FC is a soccer trivia game in Hebrew and English. Players under 13 need a parent\'s OK to play.',
+      whyT: 'Why are there a few steps?',
+      why: 'The law requires apps to get a parent\'s approval before children under 13 open an account (for example the US children\'s privacy law, COPPA). To make sure it\'s really a parent, we email you a code. It takes less than a minute.',
+      storedT: 'What we keep and what others see',
+      stored: ['Your child\'s email (for signing in only)', 'Nickname, avatar, birth month and year, favourite team and game scores',
+               'Other players only see the nickname, avatar and points on leaderboards', 'No chat, no ads, and no photos for children under 13'],
+      start: 'Continue', no: 'I don\'t agree',
+      emailL: 'Your email (the parent\'s)', emailHint: 'We\'ll send a 6-digit code to it, and a short confirmation tomorrow.',
+      send: 'Send code', back: 'Back',
+      codeT: 'Type the code from the email', codeHint: (e) => `We sent a 6-digit code to ${e}. Check your spam folder too.`,
+      agree: 'I agree', again: 'Didn\'t get it? Send again', change: 'Change email',
+      doneT: 'Thank you! You\'ve approved it', done: (n) => `${n} can play now. The app will continue by itself.`,
+      doneMore: 'Tomorrow we\'ll email you a short confirmation. To see or delete your child\'s data, reply to that email any time.',
+      noT: 'OK, nothing was approved', noP: 'No approval was saved. Your child\'s account will be deleted automatically within 14 days.',
+      already: (n) => `${n}'s account is already approved. There's nothing else to do.`,
+      undoT: 'It wasn\'t me', undoP: 'If you didn\'t approve this account, tap below to lock it again. If no parent approves it within 14 days, it\'s deleted.',
+      undoBtn: 'It wasn\'t me — lock the account', undoDone: 'The account is locked. Thanks for letting us know.',
+      privacy: 'Privacy policy',
+      e: { bad_link: 'This link isn\'t valid or was already used. Ask your child to show a new QR code in the app.',
+           link_expired: 'This link has expired. Ask your child to show a new QR code in the app.',
+           bad_email: 'Please type a valid email address.', parent_email_must_differ: 'That\'s your child\'s email. Please type your own.',
+           consent_sent_recently: 'A code was just sent. You can try again in a minute.', consent_send_limit: 'Too many codes were sent. Ask your child for a new QR code.',
+           wrong_code: (n) => `That code isn't right. ${n} tries left.`, code_expired: 'The code has expired. Tap "Send again".',
+           too_many_attempts: 'Too many tries. Tap "Send again" for a new code.', no_code_sent: 'Send a code first.',
+           network: 'No connection right now. Please try again.', other: 'Something went wrong. Please try again in a moment.' }
+    }
+  };
+
+  // ---- State ------------------------------------------------------------------------------------------------
+  const params = new URLSearchParams(location.hash.slice(1));
+  const link = params.get('c'), undo = params.get('undo');
+  history.replaceState(null, '', location.pathname);         // keep the code out of the history / screenshots of the URL
+  let lang = (params.get('l') || navigator.language || 'he').toLowerCase().startsWith('he') ? 'he' : 'en';
+  let st = { screen: 'loading', name: '', email: '', error: '', busy: false };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  async function api(body) {
+    let res;
+    try {
+      res = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    } catch { return { error: 'network' }; }
+    try { return await res.json(); } catch { return { error: 'other' }; }
+  }
+  function errText(r) {
+    const t = T[lang].e, f = t[r.error];
+    if (typeof f === 'function') return f(r.attemptsLeft ?? 0);
+    return f || t.other;
+  }
+  function set(patch) { st = { ...st, ...patch }; render(); }
+
+  // ---- Screens ----------------------------------------------------------------------------------------------
+  function render() {
+    const t = T[lang];
+    document.documentElement.lang = lang; document.documentElement.dir = t.dir; document.title = t.title;
+    $('lang').textContent = t.other;
+    $('privacy').textContent = t.privacy; $('privacy').href = PRIVACY_URL;
+    const step = { intro: 1, email: 2, code: 3, done: 3 }[st.screen] || 0;
+    $('steps').hidden = !step;
+    [...$('steps').children].forEach((el, i) => el.classList.toggle('on', i < step));
+    const err = `<p class="err" role="alert">${st.error ? esc(st.error) : ''}</p>`;
+    const dis = st.busy ? 'disabled' : '';
+    let h = '';
+    switch (st.screen) {
+      case 'loading': h = `<div class="card"><p class="muted">…</p></div>`; break;
+      case 'fatal': h = `<div class="card"><h1>Trivia FC</h1>${err}</div>`; break;
+      case 'intro':
+        h = `<div class="card"><h1>${esc(t.hi(st.name))}</h1><p>${t.intro}</p>
+               <p class="why"><b>${t.whyT}</b><br><span class="muted">${t.why}</span></p></div>
+             <div class="card"><b>${t.storedT}</b><ul class="muted">${t.stored.map((x) => `<li>${x}</li>`).join('')}</ul>
+               <button class="primary" id="go">${t.start}</button>
+               <button class="secondary" id="no">${t.no}</button></div>`; break;
+      case 'email':
+        h = `<div class="card"><form id="f" novalidate><label for="em">${t.emailL}</label>
+               <input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="${esc(st.email)}" required>
+               <p class="muted">${t.emailHint}</p>${err}
+               <button class="primary" ${dis}>${t.send}</button></form>
+               <button class="link" id="back">${t.back}</button></div>`; break;
+      case 'code':
+        h = `<div class="card"><form id="f" novalidate><label for="cd">${t.codeT}</label>
+               <p class="muted">${esc(t.codeHint(st.email))}</p>
+               <input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required>
+               ${err}<button class="primary" ${dis}>${t.agree}</button></form>
+               <button class="link" id="again" ${dis}>${t.again}</button> · <button class="link" id="chg">${t.change}</button></div>`; break;
+      case 'done':
+        h = `<div class="card"><div class="big">⚽</div><h1 class="ok">${t.doneT}</h1><p>${esc(t.done(st.name))}</p><p class="muted">${t.doneMore}</p></div>`; break;
+      case 'already': h = `<div class="card"><div class="big">✅</div><p>${esc(t.already(st.name))}</p></div>`; break;
+      case 'declined': h = `<div class="card"><h1>${t.noT}</h1><p class="muted">${t.noP}</p></div>`; break;
+      case 'undo':
+        h = `<div class="card"><h1>${t.undoT}</h1><p class="muted">${t.undoP}</p>${err}
+               <button class="primary" id="undo" ${dis}>${t.undoBtn}</button></div>`; break;
+      case 'undone': h = `<div class="card"><div class="big">🔒</div><p>${t.undoDone}</p></div>`; break;
+    }
+    $('view').innerHTML = h;
+    wire();
+  }
+
+  function wire() {
+    const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+    on('go', () => set({ screen: 'email', error: '' }));
+    on('no', () => set({ screen: 'declined' }));
+    on('back', () => set({ screen: 'intro', error: '' }));
+    on('chg', () => set({ screen: 'email', error: '' }));
+    on('again', () => sendCode(st.email));
+    on('undo', doUndo);
+    const f = $('f');
+    if (f && st.screen === 'email') { $('em').focus(); f.addEventListener('submit', (e) => { e.preventDefault(); sendCode($('em').value); }); }
+    if (f && st.screen === 'code') {
+      const cd = $('cd'); cd.focus();
+      cd.addEventListener('input', () => { cd.value = cd.value.replace(/\D/g, '').slice(0, 6); });
+      f.addEventListener('submit', (e) => { e.preventDefault(); approve(cd.value); });
+    }
+  }
+
+  async function sendCode(email) {
+    email = (email || '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return set({ error: T[lang].e.bad_email });
+    set({ busy: true, error: '' });
+    const r = await api({ action: 'send_code', link, email, language: lang });
+    if (r.error) return set({ busy: false, error: errText(r) });
+    set({ busy: false, screen: 'code', email: r.email || email.toLowerCase() });
+  }
+  async function approve(code) {
+    if (!/^\d{6}$/.test(code)) return set({ error: T[lang].e.wrong_code(5) });
+    set({ busy: true, error: '' });
+    const r = await api({ action: 'approve', link, code });
+    if (r.ok) return set({ busy: false, screen: 'done', name: r.childName || st.name });
+    set({ busy: false, error: errText(r.error ? r : { error: 'other' }) });
+  }
+  async function doUndo() {
+    set({ busy: true, error: '' });
+    const r = await api({ action: 'undo', undo });
+    if (r.ok) return set({ busy: false, screen: 'undone' });
+    set({ busy: false, error: errText(r) });
+  }
+
+  $('lang').addEventListener('click', () => { lang = lang === 'he' ? 'en' : 'he'; render(); });
+
+  (async () => {
+    if (undo) return set({ screen: 'undo' });
+    if (!link) return set({ screen: 'fatal', error: T[lang].e.bad_link });
+    const r = await api({ action: 'info', link });
+    if (r.error) return set({ screen: 'fatal', error: errText(r) });
+    set({ name: r.childName, screen: r.status === 'approved' ? 'already' : 'intro' });
+  })();
+})();
+</script>
+</body>
+</html>
