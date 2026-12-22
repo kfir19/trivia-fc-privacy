@@ -15,7 +15,7 @@
       }
       body {
         margin: 0;
-        font-family: system-ui, sans-serif;
+        font-family: Rubik, system-ui, sans-serif;
         background: radial-gradient(ellipse at top, #0a3323, var(--bg) 55%);
         color: var(--chalk);
         line-height: 1.55;
@@ -26,6 +26,7 @@
         padding: 2rem 1.25rem 4rem;
       }
       h1 {
+        font-family: "Secular One", Rubik, sans-serif;
         font-size: 2rem;
         margin: 0 0 0.25rem;
       }
@@ -59,10 +60,7 @@
   <body>
     <main>
       <h1>Trivia FC Privacy Policy</h1>
-      <p class="meta">
-        Last updated: 15 December 2026 · Contact:
-        <a href="mailto:dolicostudios@gmail.com">dolicostudios@gmail.com</a>
-      </p>
+      <p class="meta">Last updated: 22 December 2026 · Contact: <a href="mailto:dolicostudios@gmail.com">dolicostudios@gmail.com</a></p>
 
       <p>
         Trivia FC is a bilingual soccer trivia app for families. We collect only what the game needs.
@@ -74,52 +72,53 @@
         <li><strong>Email</strong> — to sign you in with a 6-digit code (no password).</li>
         <li><strong>Nickname</strong> — shown on leaderboards (filtered for safety).</li>
         <li><strong>Birth month and year</strong> — to know if a parent must approve an under-13 account.</li>
-        <li>
-          <strong>Avatar id or profile photo</strong> — players 13+ may upload a photo; under-13s use preset
-          avatars only.
-        </li>
+        <li><strong>Avatar id or profile photo</strong> — players 13+ may upload a photo; under-13s use preset avatars only.</li>
         <li><strong>Language, sound/haptics preferences, optional favourite team</strong>.</li>
         <li><strong>Game data</strong> — answers, scores, streaks, badges, leaderboard rows.</li>
-        <li>
-          <strong>Parent email</strong> — only for under-13 accounts, to send a consent code (must differ from
-          the child’s email).
-        </li>
-        <li>
-          <strong>Photo reports</strong> — if someone reports a profile photo, we store the report while we
-          review it.
-        </li>
+        <li><strong>Parent email</strong> — only for under-13 accounts: the parent confirms it with a 6-digit code on our consent page, and it anchors a child account that a parent signs in (a child signed in this way has no email of their own).</li>
+        <li><strong>Friends and duels</strong> — friend codes, friend requests and connections, head-to-head duel scores, and a “last seen” time used only to show friends a green/red online dot.</li>
+        <li><strong>Photo reports</strong> — if someone reports a profile photo, we store the report while we review it.</li>
       </ul>
 
       <h2>How we use it</h2>
       <p>
-        To run the game, show leaderboards, send sign-in and parent-consent emails, hide reported photos until
-        reviewed, and delete your account when you ask. Nicknames and visible photos appear to other signed-in
-        players on leaderboards.
+        To run the game, show leaderboards, send sign-in and parent-consent emails, hide reported photos until reviewed,
+        and delete your account when you ask. Nicknames and visible photos appear to other signed-in players on leaderboards.
       </p>
 
       <h2>Who sees what</h2>
       <p>
-        Other players can see your nickname, avatar or visible photo, team badge colours, and scores. They
-        cannot see your email, birth date, or parent email. Photos are private files served with short-lived
-        signed URLs.
+        Other players can see your nickname, avatar or visible photo, team badge colours, and scores. Friends you approve can also see whether you are online and your duel results.
+        They cannot see your email, birth date, or parent email. Photos are private files served with short-lived signed URLs.
       </p>
 
       <h2>Under 13</h2>
       <p>
-        Accounts under 13 stay locked until a parent enters the code from the consent email. Unconfirmed child
-        accounts are deleted after 14 days. Under-13 players cannot upload photos.
+        Accounts under 13 stay locked until a parent approves them. The parent scans a QR code shown in the app, then confirms their own email with a 6-digit code on our consent page; or the parent signs the child in without a child email. The child never types the parent’s email or code.
+        Unconfirmed child accounts are deleted after 14 days. Under-13 players cannot upload photos.
       </p>
 
       <h2>Retention and deletion</h2>
       <p>
-        You can delete your account in the app under <strong>Settings → Delete account</strong>. That removes
-        your auth user, photo files, and game rows. Contact us at the email above if you need help.
+        You can delete your account in the app under <strong>Settings → Delete account</strong>.
+        That removes your auth user, photo files, and game rows (they cascade).
+      </p>
+      <p id="delete">
+        <strong>Delete without the app:</strong> email <a href="mailto:dolicostudios@gmail.com?subject=Delete%20my%20Trivia%20FC%20account">dolicostudios@gmail.com</a>
+        from the email address on the account (a parent may write for their child), with the subject “Delete my Trivia FC account” and the player’s nickname.
+        We delete the account and all its data within 30 days and reply when it is done. We keep no copy afterwards.
+      </p>
+
+      <h2>Service providers</h2>
+      <p>
+        Supabase hosts the database, sign-in and photo storage. Google (Gmail) sends our sign-in and parent emails.
+        Expo delivers app updates; update requests carry no personal data. We do not use advertising or analytics services.
       </p>
 
       <h2>Security</h2>
       <p>
-        Data is stored in Supabase (EU). Correct answers and scoring stay on the server; the app never receives
-        the answer key before you answer. We do not sell personal data.
+        Data is stored in Supabase (EU). Correct answers and scoring stay on the server; the app never receives the answer key before you answer.
+        We do not sell personal data.
       </p>
 
       <h2>Changes</h2>
@@ -127,13 +126,10 @@
 
       <section class="he" lang="he">
         <h1>מדיניות פרטיות — Trivia FC</h1>
-        <p class="meta">
-          עודכן לאחרונה: 15 בדצמבר 2026 · יצירת קשר:
-          <a href="mailto:dolicostudios@gmail.com">dolicostudios@gmail.com</a>
-        </p>
+        <p class="meta">עודכן לאחרונה: 22 בדצמבר 2026 · יצירת קשר: <a href="mailto:dolicostudios@gmail.com">dolicostudios@gmail.com</a></p>
         <p>
-          Trivia FC הוא משחק טריוויה בכדורגל למשפחות. אנחנו שומרים רק מה שהמשחק צריך. אין צ׳אט, אין פרסומות ואין
-          מעקב של צד שלישי בגרסה הראשונה.
+          Trivia FC הוא משחק טריוויה בכדורגל למשפחות. אנחנו שומרים רק מה שהמשחק צריך.
+          אין צ׳אט, אין פרסומות ואין מעקב של צד שלישי בגרסה הראשונה.
         </p>
         <h2>מה נשמר</h2>
         <ul>
@@ -143,13 +139,24 @@
           <li><strong>אווטאר או תמונת פרופיל</strong> — תמונה רק מגיל 13 ומעלה.</li>
           <li><strong>שפה, צלילים/רטט, קבוצה מועדפת (אופציונלי)</strong>.</li>
           <li><strong>נתוני משחק</strong> — תשובות, נקודות, רצפים, תגים, דירוגים.</li>
-          <li><strong>אימייל הורה</strong> — רק לחשבונות מתחת לגיל 13, לשליחת קוד הסכמה.</li>
+          <li><strong>אימייל הורה</strong> — רק לחשבונות מתחת לגיל 13: ההורה מאשר אותו עם קוד בן 6 ספרות בדף האישור שלנו, והוא משמש לחשבון ילד שההורה מכניס (לילד כזה אין אימייל משלו).</li>
+          <li><strong>חברים ודו־קרבות</strong> — קודי חבר, בקשות וחיבורי חברות, תוצאות דו־קרב, וזמן “נראה לאחרונה” שמשמש רק כדי להראות לחברים נקודה ירוקה/אדומה.</li>
           <li><strong>דיווחי תמונה</strong> — אם מדווחים על תמונה, הדיווח נשמר עד לבדיקה.</li>
         </ul>
         <h2>מחיקה</h2>
         <p>
-          אפשר למחוק את החשבון באפליקציה תחת <strong>הגדרות → מחיקת חשבון</strong>. זה מוחק את המשתמש, קבצי
-          התמונה ואת שורות המשחק.
+          אפשר למחוק את החשבון באפליקציה תחת <strong>הגדרות → מחיקת חשבון</strong>.
+          זה מוחק את המשתמש, קבצי התמונה ואת שורות המשחק.
+        </p>
+        <p>
+          <strong>מחיקה בלי האפליקציה:</strong> שלחו מייל ל־<a href="mailto:dolicostudios@gmail.com?subject=Delete%20my%20Trivia%20FC%20account">dolicostudios@gmail.com</a>
+          מכתובת האימייל של החשבון (הורה יכול לכתוב בשם ילדו), עם הנושא “Delete my Trivia FC account” והכינוי של השחקן.
+          נמחק את החשבון ואת כל הנתונים תוך 30 יום ונענה כשזה בוצע.
+        </p>
+        <h2>ספקי שירות</h2>
+        <p>
+          Supabase מארחת את מסד הנתונים, הכניסה ואחסון התמונות. Google (Gmail) שולחת את מיילי הכניסה וההורים.
+          Expo מספקת עדכוני אפליקציה בלי מידע אישי. אין שירותי פרסום או ניתוח.
         </p>
       </section>
     </main>
